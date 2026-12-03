@@ -1,0 +1,34 @@
+
+.register-card {
+    background-color: #ffffff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    border-radius: 12px !important;
+}
+
+.register-card h2 {
+    color: #23395d;
+}
+
+.register-card label {
+    font-weight: 500;
+    color: #333333;
+}
+
+.register-card .form-control {
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.register-card .form-control:focus {
+    border-color: #3273dc;
+    box-shadow: 0 0 0 0.15rem rgba(50, 115, 220, 0.2);
+}
+
+.register-card .btn-primary {
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.register-card p {
+    font-size: 0.9rem;
+}
