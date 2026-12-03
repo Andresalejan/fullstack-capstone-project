@@ -1,36 +1,72 @@
-/* Style for image placeholder */
+
+/* Task 1: Large image placeholder */
 .image-placeholder-large {
-    /* Task 1 styling */
-    {{insert code here}}
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
 }
 
-/* Style for product image */
+/* Task 2: Product image */
 .product-image-large {
-    /* Task 2 styling */
-    {{insert code here}}
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
-/* Style for 'no image available' placeholder */
+/* Task 3: No image available */
 .no-image-available-large {
-    /* Task 3 styling */
-    {{insert code here}}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 300px;
+    color: #777;
+    font-size: 1.2rem;
+    background-color: #e9ecef;
 }
 
-/* Style for card header */
-.card-header {
-    /* Task 4 styling */
-    {{insert code here}}
+/* Task 4: Card header */
+.product-details-card .card-header {
+    background-color: #0d6efd;
+    padding: 20px;
 }
 
-/* Style for details title */
+/* Task 5: Details title */
 .details-title {
-    /* Task 5 styling */
-    {{insert code here}}
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
 }
 
-/* Style for comments section */
+/* Task 6: Comments section */
 .comments-section {
-    /* Task 6 styling */
-    {{insert code here}}
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
 }
 
+.comments-section .card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.comment-author {
+    margin-bottom: 8px;
+    color: #0d6efd;
+}
+
+.comment-text {
+    margin-bottom: 0;
+    color: #333;
+}
