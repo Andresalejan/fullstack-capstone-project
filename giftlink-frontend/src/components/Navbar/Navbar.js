@@ -68,9 +68,13 @@ export default function Navbar() {
                 {isLoggedIn ? (
                     <>
                         <li className="nav-item">
-                            <span className="nav-link text-dark">
-                                {userName}
-                            </span>
+                            <Link
+                                to="/app/profile"
+                                className="nav-link text-primary fw-bold"
+                                style={{ cursor: 'pointer' }}
+                            >
+                                {userName || 'My Profile'}
+                            </Link>
                         </li>
 
                         <li className="nav-item">

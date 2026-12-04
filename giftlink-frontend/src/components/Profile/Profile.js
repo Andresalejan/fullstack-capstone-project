@@ -51,47 +51,78 @@ setUpdatedDetails({
   [e.target.name]: e.target.value,
 });
 };
+
 const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const authtoken = sessionStorage.getItem("auth-token");
-    const email = sessionStorage.getItem("email");
+    try {
+        const authtoken = sessionStorage.getItem("auth-token");
+        const email = sessionStorage.getItem("email");
 
-    if (!authtoken || !email) {
-      navigate("/app/login");
-      return;
+        if (!authtoken || !email) {
+            navigate("/app/login");
+            return;
+        }
+
+        const payload = { ...updatedDetails };
+
+        const response = await fetch(
+            `${urlConfig.backendUrl}/api/auth/update`,
+            {
+                // Task 1: Set HTTP method
+                method: "PUT",
+
+                // Task 2: Set headers
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${authtoken}`,
+                    "email": email
+                },
+
+                // Task 3: Send updated user details
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+
+            // Task 4: Update the name in AppContext
+            setUserName(updatedDetails.name);
+
+            // Task 5: Update name in sessionStorage
+            sessionStorage.setItem("name", updatedDetails.name);
+
+            // Store a renewed token if returned by backend
+            if (data.authtoken) {
+                sessionStorage.setItem("auth-token", data.authtoken);
+            }
+
+            setUserDetails(updatedDetails);
+            setEditMode(false);
+
+            setChanged("Name Changed Successfully!");
+
+            setTimeout(() => {
+                setChanged("");
+                navigate("/");
+            }, 1000);
+
+        } else {
+            const message = data.error ||
+                data.errors?.map(err => err.msg).join(", ") ||
+                "Failed to update profile";
+
+            throw new Error(message);
+        }
+
+    } catch (e) {
+        console.error("Error updating details:", e.message);
+        setChanged("Error updating profile: " + e.message);
     }
-
-    const payload = { ...updatedDetails };
-    const response = await fetch(`${urlConfig.backendUrl}/api/auth/update`, {
-      //Step 1: Task 1
-      //Step 1: Task 2
-      //Step 1: Task 3
-    });
-
-    if (response.ok) {
-      // Update the user details in session storage
-      //Step 1: Task 4
-      //Step 1: Task 5
-      setUserDetails(updatedDetails);
-      setEditMode(false);
-      // Display success message to the user
-      setChanged("Name Changed Successfully!");
-      setTimeout(() => {
-        setChanged("");
-        navigate("/");
-      }, 1000);
-
-    } else {
-      // Handle error case
-      throw new Error("Failed to update profile");
-    }
-  } catch (error) {
-    console.error(error);
-    // Handle error case
-  }
 };
+
 
 return (
 <div className="profile-container">
