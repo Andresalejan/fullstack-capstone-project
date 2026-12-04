@@ -91,4 +91,86 @@ router.post('/register', async (req, res) => {
     }
 });
 
+
+/**
+ * LOGIN ENDPOINT
+ * POST /api/auth/login
+ */
+router.post('/login', async (req, res) => {
+    try {
+        // Validate input
+        const email = typeof req.body?.email === 'string'
+            ? req.body.email.trim().toLowerCase()
+            : '';
+
+        const password = req.body?.password;
+
+        if (!email || typeof password !== 'string' || !password) {
+            return res.status(400).json({
+                error: 'Email and password are required'
+            });
+        }
+
+        // Task 1: Connect to MongoDB
+        const db = await connectToDatabase();
+
+        // Task 2: Access users collection
+        const collection = db.collection('users');
+
+        // Task 3: Find user by email
+        const user = await collection.findOne({ email });
+
+        // Task 7: Handle user not found
+        if (!user) {
+            return res.status(404).json({
+                error: 'User not found'
+            });
+        }
+
+        // Task 4: Compare passwords
+        const isPasswordValid = await bcryptjs.compare(
+            password,
+            user.password
+        );
+
+        if (!isPasswordValid) {
+            return res.status(401).json({
+                error: 'Invalid email or password'
+            });
+        }
+
+        // Task 5: Fetch user details
+        const userName = user.firstName;
+        const userEmail = user.email;
+
+        // Task 6: Generate JWT
+        const authtoken = jwt.sign(
+            {
+                user_id: user._id.toString()
+            },
+            jwtSecret,
+            {
+                expiresIn: '1h'
+            }
+        );
+
+        logger.info('User logged in successfully');
+
+        // Return login response
+        return res.json({
+            authtoken,
+            userName,
+            userEmail
+        });
+
+    } catch (e) {
+        logger.error(e, 'Login error');
+
+        return res.status(500).send(
+            'Internal server error'
+        );
+    }
+});
+
+
 module.exports = router;
